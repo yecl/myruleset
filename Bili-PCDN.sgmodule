@@ -1,7 +1,7 @@
-#!name=B站 PCDN 换正规 CDN
-#!desc=网页版：把视频页和 playurl 接口里的 mountaintoys / mcdn 地址换成 upos，mcdn 补 trid。PCDN 拦截规则照旧保留兜底。
+#!name=B站PCDN重定向
+#!desc=把视频页和 playurl 接口里的 mountaintoys / mcdn 地址换成 upos。
 #!arguments=host:upos-sz-mirrorcos.bilivideo.com
-#!arguments-desc=host:换成哪个正规 CDN 主机。cos、coso1、hw、ali、08c 都实测可用。
+#!arguments-desc=host:目标正规 CDN 主机。
 
 [Script]
 bili-pcdn-api = type=http-response,pattern=^https://api\.bilibili\.com/(x/player/(wbi/)?playurl|pgc/player/web/(v2/)?playurl)\?,requires-body=1,max-size=4194304,timeout=5,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}
