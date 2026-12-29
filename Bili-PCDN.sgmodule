@@ -6,9 +6,9 @@
 [Script]
 bili-pcdn-api = type=http-response,pattern=^https://api\.bilibili\.com/(x/player/(wbi/)?playurl|pgc/player/web/(v2/)?playurl)\?,requires-body=1,max-size=4194304,timeout=5,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}
 bili-pcdn-page = type=http-response,pattern=^https://www\.bilibili\.com/(video|bangumi/play|list)/,requires-body=1,max-size=4194304,timeout=5,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}
-bili-pcdn-cron = type=cron,cronexp="*/30 * * * *",timeout=90,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}&mode=cron
-bili-pcdn-network = type=event,event-name=network-changed,timeout=90,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}&mode=network
-bili-pcdn-panel = type=generic,timeout=90,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}&mode=panel
+bili-pcdn-cron = type=cron,cronexp="*/30 * * * *",timeout=150,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}&mode=cron
+bili-pcdn-network = type=event,event-name=network-changed,timeout=150,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}&mode=network
+bili-pcdn-panel = type=generic,timeout=150,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}&mode=panel
 
 [Panel]
 bili-pcdn = title="B站PCDN重定向",content="点刷新立即测速",style=info,script-name=bili-pcdn-panel,update-interval=600

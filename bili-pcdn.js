@@ -104,12 +104,13 @@ async function speedTest(force) {
   const ranks = loadRanks();
   const old = ranks[key];
   if (!force && old && Date.now() - old.at < STALE_MS) return;
-  if (Date.now() - Number($persistentStore.read(KEY_LOCK) || 0) < 120 * 1000) throw new Error(BUSY);
+  if (Date.now() - Number($persistentStore.read(KEY_LOCK) || 0) < 180 * 1000) throw new Error(BUSY);
   $persistentStore.write(String(Date.now()), KEY_LOCK);
   try {
     const url = await sampleUrl();
-    const results = [];
-    for (const host of CANDIDATES) results.push(await probe(host, url));
+    const results = CANDIDATES.map((host) => ({ host, mbps: 0 }));
+    for (let i = 0; i < 2; i++) for (const r of results) r.mbps += (await probe(r.host, url)).mbps / 2;
+    results.forEach((r) => (r.mbps = Math.round(r.mbps * 10) / 10));
     results.sort((a, b) => b.mbps - a.mbps);
     if (!results[0].mbps) throw new Error("全部镜像都不可用");
     ranks[key] = { at: Date.now(), best: results[0].host, results };
