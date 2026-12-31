@@ -1,7 +1,7 @@
 #!name=B站PCDN重定向
 #!desc=把视频页和 playurl 接口里的 mountaintoys / mcdn 地址换成 upos。
 #!arguments=host:auto
-#!arguments-desc=host:目标正规 CDN 主机。填 auto 自动测速选最快的；填完整域名（如 upos-sz-mirrorhw.bilivideo.com）则固定使用。
+#!arguments-desc=host:目标正规 CDN 主机。填 auto 自动测速选最快的；填完整域名则固定使用。
 
 [Script]
 bili-pcdn-api = type=http-response,pattern=^https://api\.bilibili\.com/(x/player/(wbi/)?playurl|pgc/player/web/(v2/)?playurl)\?,requires-body=1,max-size=4194304,timeout=5,script-path=https://raw.githubusercontent.com/yecl/myruleset/refs/heads/main/bili-pcdn.js,argument=host={{{host}}}
